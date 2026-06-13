@@ -1,0 +1,47 @@
+services:
+  app:
+    build: .
+    container_name: messageapp
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8086:8080"
+    volumes:
+      - .:/usr/src/app
+      - app:/usr/src/app/node_modules
+    environment:
+      TZ: "Asia/Tokyo"
+
+  postgres:
+    image: postgres:17
+    container_name: messageappdb
+    environment:
+      POSTGRES_USER: messageapp
+      POSTGRES_PASSWORD: TheFirstTest
+      POSTGRES_DB: messageapp
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U messageapp -d messageapp"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: messageapp-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ne231121@senshu-u.jp
+      PGADMIN_DEFAULT_PASSWORD: ne231121
+    ports:
+      - "8085:80"
+    volumes:
+      - pgadmin:/var/lib/pgadmin
+    depends_on:
+      - postgres
+
+volumes:
+  postgres:
+  pgadmin:
+  app:

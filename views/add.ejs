@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>データ登録</title>
+</head>
+<body>
+  <h1>データを登録する</h1>
+  <form action="/add" method="post">
+    <input type="text" name="text">
+    <button type="submit">登録</button>
+  </form>
+  <p>前回登録した文字列: <%= lastMessage %></p>
+  <a href="/">トップページに戻る</a>
+</body>
+</html>
